@@ -31,6 +31,9 @@ I compared: the voices Fenrir (excitable) and Charon (informative), with the sam
 | Latency (average)             | 1,025 ms                                                                                      | 980 ms                                                                               |
 | Which sounded better, and why | My pick. Slower pace: 450 words in 156.5 s, 2.88 words a second (2.93 on the HUGE final line) | Faster pace: 439 words in 140.7 s, 3.12 words a second (3.34 on the HUGE final line) |
 
+Which sounded better, and why:
+I picked Fenrir. Both runs used the same persona on the same game, so the commentator said almost the same number of words (450 with Fenrir, 439 with Charon); the difference is the voice. Fenrir delivered those words more slowly, at 2.88 words a second against Charon's 3.12, and spoke 156.5 seconds of audio against 140.7. To my ear, Fenrir's delivery fit Sterling Vance, a hype streamer, better than Charon's. That slower delivery is also why Fenrir costs 8% more ($0.1872 against $0.1723 a game), because audio is the most expensive part of each line.
+
 Which is cheaper? Which is better? Is the better one worth its cost?
 Charon is 8% cheaper ($0.0149 less per game), mostly because it spoke 16 fewer seconds of audio, and audio is the expensive part. I picked Fenrir for Sterling Vance after listening to both. It said about the same number of words as Charon but took 16 seconds longer, and that slower delivery is what made it cost more. At a $0.50 price, Fenrir's extra $0.0149 per game lowers the margin only from 65.5% to 62.6%, so my pick is worth its cost.
 
