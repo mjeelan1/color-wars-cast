@@ -136,6 +136,31 @@ describe("describeUpdate", () => {
     expect(body(still).length).toBeGreaterThan(20);
   });
 
+  it("calls a stalled side by its best score, not by squares added", () => {
+    // Red climbs to 60, then dips and wobbles under its best for 60 turns.
+    const scores: [number, number][] = [];
+    for (let i = 0; i < 55; i++) scores.push([5 + i, 5 + i]);
+    for (let i = 0; i < 70; i++) scores.push([55 + (i % 4), 60 + i]);
+    const game = fakeGame(scores);
+    // A turn in play, before the last one (the last turn is the final).
+    const at = scores.length - 10;
+    const state = stateAt(game, at);
+    expect(state.stalled?.side).toBe("red");
+    const update = summarizeSince(game, at, at, 3);
+    expect(update.kind).toBe("play");
+    const text = describeUpdate(update, state);
+    // The stories rotate by line, so find the line that tells this one.
+    const lines = [1, 2, 3, 4, 5, 6].map((line) =>
+      describeUpdate({ ...update, line }, state),
+    );
+    const stalled = lines.find((t) => t.includes("best score"));
+    expect(stalled).toContain(
+      `Ada has not beaten its best score in ${state.stalled!.turns} turns.`,
+    );
+    for (const t of [text, ...lines])
+      expect(t).not.toMatch(/has not added a square/);
+  });
+
   it("says losses as losses, never 'adds -3'", () => {
     const scores: [number, number][] = [];
     for (let i = 0; i < 80; i++) scores.push([20 + i, 20 + i]);

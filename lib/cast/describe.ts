@@ -144,7 +144,7 @@ function stories(state: LiveState): string[] {
   const out: string[] = [];
   if (state.stalled)
     out.push(
-      `${nameOf(state, state.stalled.side)} has not added a square in ${state.stalled.turns} turns.`,
+      `${nameOf(state, state.stalled.side)} has not beaten its best score in ${state.stalled.turns} turns.`,
     );
   const { red, blue } = state.momentum;
   if (red !== blue) {
